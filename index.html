@@ -1000,6 +1000,16 @@ main .mission-board .meter-card,main .mission-board .impact,#mission .stat-band 
   .hero .matchday-facts{margin:.63rem 0 0}
 }
 </style>
+<style id="pass-mobile-full-page">
+#play .pass-small-screen-note{display:none}
+@media(max-width:620px),(max-width:1000px) and (max-height:500px) and (pointer:coarse){
+ #play .pass-small-screen-note{display:block;margin:0;padding:0 .85rem .8rem;color:#dce7ef;font-size:.92rem}
+ #play .game-frame,#play .pass-reload{display:none}
+ #play .game-toolbar .actions{width:100%;display:flex;flex-wrap:wrap;gap:.5rem}
+ #play .game-toolbar .btn{min-height:44px}
+ #play .game-toolbar .pass-full-page{background:#afeaff;color:#071827;border-color:#afeaff}
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1210,18 +1220,19 @@ main .mission-board .meter-card,main .mission-board .impact,#mission .stat-band 
     
 <section class="section" id="play">
       <div class="wrap">
-        <div class="eyebrow">Playable game inside this site</div>
-        <h2>Play Pass Under Pressure without leaving the page.</h2>
+        <div class="eyebrow">Playable football game</div>
+        <h2>Play Pass Under Pressure.</h2>
         <p class="section-lead">You are Number 12. Find the safe teammate before pressure wins. This game helps show why a colour-blind player may need to use more than colour: kit detail, position, pressure, numbers and the whole picture.</p>
         <div class="game-shell">
           <div class="game-toolbar">
             <strong>🎮 Pass Under Pressure</strong>
             <div class="actions" style="margin-top:0;">
-              <button class="btn btn-secondary" type="button" onclick="reloadGame()">Reload Game</button>
-              <a class="btn btn-secondary" href="https://cornelius-aurelius.github.io/pass/" aria-label="Open Pass Under Pressure on its own page">Open game full page</a>
+              <button class="btn btn-secondary pass-reload" type="button" onclick="reloadGame()">Reload Game</button>
+              <a class="btn btn-secondary pass-full-page" href="https://cornelius-aurelius.github.io/pass/" aria-label="Open Pass Under Pressure on its own page">Open game full page</a>
               <a class="btn btn-primary" href="https://cornelius-aurelius.github.io/COLOUR-BLINDNESS-GAMING-HUB/">All Games</a>
             </div>
           </div>
+          <p class="pass-small-screen-note">On a phone, open the game full page so the pitch and touch controls have room.</p>
           <iframe id="passGameFrame" class="game-frame" title="Pass Under Pressure colour blindness football game" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
         </div>
       </div>
