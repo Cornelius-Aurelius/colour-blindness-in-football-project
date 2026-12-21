@@ -21,7 +21,8 @@ let state=null;
 const best=()=>{try{return Number(localStorage.getItem('cornelius-clarity-best-v1')||'0')||0}catch{return 0}};
 const save=n=>{try{if(n>best())localStorage.setItem('cornelius-clarity-best-v1',String(n))}catch{}};
 function show(id,on){const e=byId(id);if(e)e.hidden=!on}
-function start(mode){state={mode,idx:0,score:0,streak:0,lives:mode==='practice'?Infinity:3,correct:0,help:false,phase:'question'};show('cl-start',false);show('cl-finish',false);show('cl-play',true);render()}
+function reveal(id){const el=byId(id);el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',behavior:'instant'});}
+function start(mode){state={mode,idx:0,score:0,streak:0,lives:mode==='practice'?Infinity:3,correct:0,help:false,phase:'question'};show('cl-start',false);show('cl-finish',false);show('cl-play',true);render();reveal('cl-question')}
 function render(){if(!state)return;let s=state;if(s.phase==='finish'){save(s.score);show('cl-play',false);show('cl-finish',true);byId('cl-title-final').textContent=s.correct===12?'Matchday clarity champion':s.correct>=8?'Clarity captain':'Learning coach';byId('cl-final-score').textContent=s.score.toLocaleString('en-GB')+' points';byId('cl-final-caption').textContent=s.correct+' of 12 decisions correct · Your best on this device: '+Math.max(best(),s.score).toLocaleString('en-GB')+' points.';return;}
 const row=q[s.idx];byId('cl-stage').textContent=row[0]+' · QUESTION '+(s.idx+1)+' OF 12';byId('cl-question').textContent=row[1];byId('cl-context').textContent=row[2];byId('cl-score').textContent=String(s.score);byId('cl-streak').textContent=String(s.streak);byId('cl-lives').textContent=s.lives===Infinity?'∞':String(s.lives);byId('cl-round').textContent=(s.idx+1)+' / 12';
 byId('cl-progress').style.width=((s.idx+(s.phase==='review'?1:0))/12*100)+'%';byId('cl-progressbox').setAttribute('aria-valuenow',String(s.idx+(s.phase==='review'?1:0)));
@@ -32,8 +33,8 @@ for(let i=0;i<3;i++){const b=document.createElement('button');b.type='button';b.
 const hint=byId('cl-hint');hint.disabled=s.help||s.phase!=='question';hint.textContent=s.help?'✓ Clue used — look for cues beyond colour':'Use a contrast clue (−30 points)';
 show('cl-feedback',s.phase==='review');if(s.phase==='review'){byId('cl-feedback-heading').textContent=s.choice===row[5]?'✓ Great decision!':'Learning moment — try this next time';byId('cl-feedback-text').textContent=row[7];byId('cl-next').textContent=s.lives===0||s.idx===11?'See your result →':'Next scenario →';}
 }
-function choose(n){if(!state||state.phase!=='question')return;let s=state,row=q[s.idx];if(!Number.isInteger(n)||n<0||n>2)return;const correct=n===row[5];s.choice=n;s.phase='review';s.streak=correct?s.streak+1:0;if(correct){s.correct++;s.score+=(s.help?70:100)+Math.min(50,Math.max(0,s.streak-1)*10)}else if(s.lives!==Infinity)s.lives=Math.max(0,s.lives-1);render()}
-function next(){if(!state||state.phase!=='review')return;let s=state;if(s.lives===0||s.idx===11)s.phase='finish';else{s.idx++;s.help=false;s.phase='question'}render()}
+function choose(n){if(!state||state.phase!=='question')return;let s=state,row=q[s.idx];if(!Number.isInteger(n)||n<0||n>2)return;const correct=n===row[5];s.choice=n;s.phase='review';s.streak=correct?s.streak+1:0;if(correct){s.correct++;s.score+=(s.help?70:100)+Math.min(50,Math.max(0,s.streak-1)*10)}else if(s.lives!==Infinity)s.lives=Math.max(0,s.lives-1);render();reveal('cl-feedback-heading')}
+function next(){if(!state||state.phase!=='review')return;let s=state;if(s.lives===0||s.idx===11)s.phase='finish';else{s.idx++;s.help=false;s.phase='question'}render();reveal(s.phase==='finish'?'cl-title-final':'cl-question')}
 root.querySelectorAll('[data-cl-start]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.clStart)));
 byId('cl-options').addEventListener('click',e=>{const b=e.target.closest('[data-choice]');if(b)choose(Number(b.dataset.choice))});
 byId('cl-hint').addEventListener('click',()=>{if(state&&state.phase==='question'){state.help=true;render()}});
