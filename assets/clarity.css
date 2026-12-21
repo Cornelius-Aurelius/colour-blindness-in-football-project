@@ -63,3 +63,37 @@
 @media(max-width:760px){#clarity-lab .cl-columns{grid-template-columns:1fr}#clarity-lab .cl-pitch{min-height:275px}#clarity-lab .cl-content{padding:16px}}
 @media(max-width:420px){#clarity-lab .cl-top{padding:10px}#clarity-lab .cl-kits{gap:5px}#clarity-lab .cl-pitch{min-height:245px}#clarity-lab .cl-shirt{width:86px;height:110px}#clarity-lab .cl-statbar small{font-size:.54rem}#clarity-lab .cl-actions button{width:100%}#clarity-lab .cl-extra-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){#clarity-lab *,#clarity-lab *:before,#clarity-lab *:after{transition:none!important;animation:none!important}}
+
+/* Mobile gameplay: illustrations and captions occupy separate rows. */
+#clarity-lab .cl-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+#clarity-lab .cl-pitch{grid-template-rows:minmax(0,1fr) auto;gap:10px;min-width:0}
+#clarity-lab .cl-pitch:before{pointer-events:none}
+#clarity-lab .cl-kits{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);justify-items:center}
+#clarity-lab .cl-team{min-width:0;width:100%;text-align:center}
+#clarity-lab .cl-team small{max-width:100%;overflow-wrap:anywhere}
+#clarity-lab .cl-note{position:relative;inset:auto;max-width:100%;line-height:1.35}
+#clarity-lab .cl-option{min-width:0;overflow-wrap:anywhere;touch-action:manipulation}
+#clarity-lab .cl-statbar{grid-template-columns:repeat(4,minmax(0,1fr))}
+#clarity-lab .cl-statbar small{overflow-wrap:anywhere}
+#clarity-lab :is(#cl-question,#cl-feedback-heading,#cl-title-final){scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
+@media(max-width:760px){
+ #clarity-lab .cl-columns{grid-template-columns:minmax(0,1fr);gap:12px}
+ #clarity-lab .cl-pitch{min-height:0;padding:10px}
+ #clarity-lab .cl-pitch:before{inset:7px}
+ #clarity-lab .cl-kits{gap:6px;padding-top:5px}
+ #clarity-lab .cl-team{gap:6px}
+ #clarity-lab .cl-shirt{width:min(100%,86px);height:clamp(54px,17vw,82px)}
+ #clarity-lab .cl-shirt b{font-size:clamp(1.5rem,6vw,2rem)}
+ #clarity-lab .cl-note{padding:5px 6px;margin:0}
+ #clarity-lab .cl-context{line-height:1.45;margin-bottom:12px}
+ #clarity-lab .cl-roundtag{margin:0}
+ #clarity-lab .cl-content{padding:12px}
+ #clarity-lab .cl-statbar>div{padding:9px 3px;gap:2px}
+ #clarity-lab .cl-option{min-height:48px;padding:9px}
+ #clarity-lab .cl-extra-actions button{min-width:0;white-space:normal}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:600px){
+ #clarity-lab .cl-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #clarity-lab .cl-pitch{min-height:0;padding:10px}
+ #clarity-lab .cl-shirt{width:min(100%,86px);height:82px}
+}
